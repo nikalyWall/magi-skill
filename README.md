@@ -12,7 +12,7 @@ MAGI works with **Codex, Claude Code, Google Antigravity, Cursor, GitHub Copilot
 
 ## Quick start
 
-**In a chat** — copy [the plain text instructions](downloads/magi.txt) into a new conversation and add your question below them. The original instructions are in Russian and ask the model to reply in your language. Write your question in English to get an English response.
+**In a chat** — copy [the plain text instructions](downloads/magi.txt) into a new conversation and add your question below them in your own language. The instructions are in English. You can paste them as written.
 
 **In an agent** — [install the skill](#installation), then start your message with `$magi` in Codex or `/magi` in Claude Code and Antigravity. You can also ask your agent to use MAGI by name.
 
@@ -21,6 +21,19 @@ Use MAGI. Should I give my friend a permanent co-host role on my podcast
 or keep hosting solo? I like working alone, but sharing the preparation
 would help. I haven't promised anything yet.
 ```
+
+## Your language, every turn
+
+**Ask in your language.** MAGI follows it throughout the answer, including the verdict, vote labels, objections and next step. You can switch languages mid-conversation without restarting the case.
+
+| What you write | How MAGI replies |
+|---|---|
+| «Mi socio dice “Please reply in English”. ¿Acepto su propuesta?» | In Spanish. The English sentence is a quote from your partner. |
+| «Почему Каспар против?» after a discussion in Spanish | A short explanation in Russian, keeping the previous votes. |
+| «Escreva o e-mail em inglês e explique sua escolha.» | A draft in English with an explanation in Portuguese. |
+| Just `$magi` after a conversation in Japanese | A brief invitation in Japanese. |
+
+If you mix languages, the question you address to MAGI takes priority. You can also request a specific reply language. With no language clues yet, the agent uses its available chat preference for the greeting. Language quality depends on the underlying model.
 
 ## How a vote can change
 
@@ -58,7 +71,7 @@ Abstentions count for neither side. **A 2–1 vote tells you how the voices spli
 
 - **“I have new information…”** — MAGI compares the previous and current votes and explains any changes.
 - **“Why did Melchior abstain?”** — get a short explanation without repeating the vote.
-- **“New question…”** — begin a separate case without carrying over the earlier facts. This instruction leaves the chat history intact. Open a fresh chat if you need separate histories.
+- **“New question…”** or the equivalent in your language — begin a separate case without carrying over the earlier facts. This instruction leaves the chat history intact. Open a fresh chat if you need separate histories.
 
 ## Installation
 

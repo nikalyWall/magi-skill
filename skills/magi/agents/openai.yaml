@@ -1,4 +1,4 @@
 interface:
-  display_name: "MAGI · Совет трёх"
-  short_description: "Разбор сложного выбора с трёх точек зрения"
-  default_prompt: "Используй $magi, чтобы разобрать мою дилемму и предложить обратимый шаг."
+  display_name: "MAGI · Council of Three"
+  short_description: "Weigh a decision in your own language"
+  default_prompt: "$magi"
