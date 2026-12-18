@@ -1,112 +1,139 @@
-![MAGI · Совет трёх. Три голоса. Решение за тобой.](docs/images/cover.png)
+![MAGI · Council of Three. Three voices. Your call.](docs/images/cover-en.png)
 
-**Русский** · [English](README.en.md)　 | 　[Скачать ZIP](https://raw.githubusercontent.com/nikalyWall/magi-skill/main/downloads/magi.zip) · [Попробовать в чате](downloads/magi.txt) · [Установка](docs/install.md) · [Примеры диалогов](docs/examples.md)
+**English** · [Русский](README.ru.md)　 | 　[Download ZIP](https://raw.githubusercontent.com/nikalyWall/magi-skill/main/downloads/magi.zip) · [Installation](#installation) · [Example](#how-a-vote-can-change) · [Skill source](skills/magi/SKILL.md)
 
-# MAGI — Совет трёх
+# MAGI — Council of Three
 
-Стоит ли открывать бету всем, если на поддержку есть два часа? Брать друга в партнёры? Дать проекту ещё месяц, когда в него уже вложен год?
+**MAGI is a decision-making skill for AI assistants.** Describe a choice in your own words. One model weighs the evidence, considers the people affected and questions what you really want. Each of the three voices casts a vote and explains what would change it.
 
-**MAGI** — скилл для таких разговоров с ИИ. Одна модель смотрит на выбор с трёх сторон. Ты видишь, кто за, кто против, на чём держится каждый довод и какой факт может изменить итог. В конце получаешь небольшой обратимый шаг со сроком и условием остановки.
+Use it when you're deciding whether to launch a product, invite a friend to join a project or spend another month on an idea. You get the vote up front, the strongest objection and a small, reversible next step with a deadline and a reason to stop or reconsider.
 
-Можно пользоваться в **Codex, Claude Code, Google Antigravity, Cursor, GitHub Copilot, OpenCode** или в обычном чате. Самому скиллу не нужны сервер, API-ключ или отдельная подписка. Доступ к модели предоставляет выбранный сервис на своих условиях.
+MAGI works with **Codex, Claude Code, Google Antigravity, Cursor, GitHub Copilot and OpenCode**. You can also use it in a regular chat. The skill needs no separate API key or server. Your AI provider’s access requirements and fees still apply.
 
-## Попробовать за минуту
+## Quick start
 
-**Без установки.** Открой [текст MAGI](downloads/magi.txt), скопируй его в новый чат и допиши свою дилемму. Если отправить только инструкцию, совет предложит описать ситуацию.
+**In a chat** — copy [the plain text instructions](downloads/magi.txt) into a new conversation and add your question below them. The original instructions are in Russian and ask the model to reply in your language. Write your question in English to get an English response.
 
-**В агенте.** Из корня своего проекта выполни одну команду для нужного агента. Понадобятся Git и Node.js с `npx`. Если папка `magi` уже есть, сначала сохрани свои изменения. Проверь [содержимое скилла](skills/magi/SKILL.md) до установки.
+**In an agent** — [install the skill](#installation), then start your message with `$magi` in Codex or `/magi` in Claude Code and Antigravity. You can also ask your agent to use MAGI by name.
+
+```text
+Use MAGI. Should I give my friend a permanent co-host role on my podcast
+or keep hosting solo? I like working alone, but sharing the preparation
+would help. I haven't promised anything yet.
+```
+
+## How a vote can change
+
+> Use MAGI. I want to invite all 80 people on our beta waitlist this Friday. I could invite eight volunteers for a week first. Last time eight testers asked six questions in one hour. I have two hours for support and my colleague hasn't agreed to weekend work. We haven't promised a date. Should I invite everyone?
+
+In a test conversation, **all three voted against inviting all 80**. Eight volunteers would give the team a way to measure support demand without promising weekend coverage. Then the organizer explained what the test had to prove.
+
+> We need at least 30 simultaneous users to test our shared calendar. Of the 80 people, 36 have picked the same time. Everyone agreed that support stops after two hours and resumes on Monday. I can stop the session if anything breaks.
+
+![The vote changed from three against to two for and one abstention. Melchior still needs an estimate of the support queue.](docs/images/votes-en.png)
+
+**The revised vote was 2 for, 0 against and 1 abstention.** Caspar changed sides because eight people could never test a 30-person session. Balthazar backed the larger test once everyone agreed on support hours. Melchior still wanted an estimate of Monday’s backlog.
+
+**Next step.** Before Friday, confirm attendance and practice stopping the session with test data. If fewer than 30 people join at once, the main question remains open, even if everyone loves the product.
+
+## How to read the vote
+
+| Voice | Focus | A question you might hear |
+|---|---|---|
+| **Melchior-1** · scientist | Costs, runway, sunk costs, evidence | Would the next month be worth paying for if you had invested nothing so far? |
+| **Balthazar-2** · guardian | Consent, relationships, workload, trust | Who would handle the fallout on Saturday, and did they agree? |
+| **Caspar-3** · free will | Desire, expectations, the cost of waiting | Would you still want to launch if nobody saw the announcement? |
+
+All three voices compare the same proposal with the same alternative. Each explains its strongest disagreement with another voice, even if they reach the same conclusion.
+
+| Votes | What MAGI recommends |
+|---|---|
+| At least two for | Go ahead with the proposal. |
+| At least two against | Choose the alternative. |
+| Neither side has two votes | Hold off on a recommendation. MAGI asks up to three questions and suggests how to get the missing information. |
+
+Abstentions count for neither side. **A 2–1 vote tells you how the voices split.** It says nothing about your odds of success. All three voices come from one model and can share the same blind spot.
+
+## Continue the conversation
+
+- **“I have new information…”** — MAGI compares the previous and current votes and explains any changes.
+- **“Why did Melchior abstain?”** — get a short explanation without repeating the vote.
+- **“New question…”** — begin a separate case without carrying over the earlier facts. This instruction leaves the chat history intact. Open a fresh chat if you need separate histories.
+
+## Installation
+
+### Local agents
+
+Review [the skill](skills/magi/SKILL.md) and back up any existing `magi` folder first. With Git and Node.js installed, run **one command** from your project root. [Skills CLI](https://github.com/vercel-labs/skills) is a separate installer with its own telemetry and audit requests. You can also [install manually](#manual-installation).
+
+**Codex**
 
 ```sh
-# Codex
 npx skills add nikalyWall/magi-skill --skill magi -a codex --project --copy
+```
 
-# Claude Code
+**Claude Code**
+
+```sh
 npx skills add nikalyWall/magi-skill --skill magi -a claude-code --project --copy
+```
 
-# Google Antigravity
+**Google Antigravity**
+
+```sh
 npx skills add nikalyWall/magi-skill --skill magi -a antigravity --project --copy
 ```
 
-Для установки во все свои проекты замени `--project` на `--global`. Команда использует стороннюю утилиту [Skills CLI](https://github.com/vercel-labs/skills). Есть [ручной способ без Node.js, варианты для Windows, Claude.ai и других агентов](docs/install.md).
+**Cursor**
 
-После установки открой новый диалог и отправь сообщение. В Codex начни с `$magi`, в Claude Code и Antigravity — с `/magi`. Если команды нет в меню, напиши «Примени скилл magi» и проверь [расположение файлов](docs/install.md#paths).
-
-> $magi Хочу в пятницу открыть бету всем 80 людям из листа ожидания. Могу сначала позвать 8 добровольцев на неделю. В прошлый раз 8 человек задали 6 вопросов за час. На поддержку есть два часа. Коллега на выходные не соглашалась. Дату никому не обещал. Открывать всем?
-
-## Как меняется решение
-
-В пробном диалоге все трое сначала проголосовали **против запуска на 80 человек**. Восемь добровольцев позволяли показать продукт уже в пятницу и измерить нагрузку. Затем автор добавил важную деталь.
-
-> Мы проверяем совместную работу с одним календарём. Нужны хотя бы 30 человек одновременно. Уже 36 выбрали один час. Все согласились ждать ответов до понедельника после двух часов поддержки. При сбое я могу остановить сессию одной кнопкой.
-
-![Мельхиор сменил «против» на воздержание из-за неизвестной очереди вопросов. Бальтазар и Каспар сменили «против» на «за». Итог 2 за, 0 против, 1 воздержался.](docs/images/votes.png)
-
-**Что проверить до пятницы?** Подтвердить участие и попробовать остановить сессию на тестовых данных. Если подключатся только 25 человек, даже восторженные отзывы не покажут, как календарь работает при 30.
-
-[Прочитать оба ответа, возражения и критерии остановки →](docs/examples.md#beta)
-
-## Кто спорит
-
-| Голос | Что проверяет | Какой вопрос может задать |
-|---|---|---|
-| **Мельхиор-1** · учёный | Цена ошибки и отказа, время, деньги, проверяемость гипотез | Если бы мы ещё ничего не вложили, стоило бы тратить следующий месяц? |
-| **Бальтазар-2** · хранитель | Согласие, доверие, обещания, границы и нагрузка | Кто будет разбирать последствия в субботу и соглашался ли он на это? |
-| **Каспар-3** · свободная воля | Свои желания, чужие ожидания, цена бездействия | Если никто не узнает о запуске, тебе всё ещё хочется его провести? |
-
-Каждый голос может отказаться от собственного «за». Он объясняет, в чём спорит с другим участником и при каком условии передумает. Бывает и единогласие.
-
-## Как читать счёт
-
-Все трое голосуют за одно сформулированное действие. «Против» означает выбор названной альтернативы. Если её не указать, MAGI предложит вариант или уточнит вопрос.
-
-| Результат | Что получишь |
-|---|---|
-| Два или три «за» | Рекомендацию поддержать предложение |
-| Два или три «против» | Рекомендацию выбрать альтернативу |
-| Ни у одной стороны нет двух голосов | Честное «большинства нет», до трёх решающих вопросов и способ собрать недостающие данные |
-
-Воздержание не прибавляется ни к одной стороне. **Два голоса из трёх не означают 67% вероятности успеха.** Все роли ведёт одна модель, они могут разделять одну и ту же ошибку. Особенно полезно прочитать сильнейшее возражение, даже когда результат совпал с твоим желанием.
-
-## Как вести разговор
-
-- **«Есть новый факт…»** — добавь ограничение или замер. Совет покажет, чьи голоса изменились и почему.
-- **«Почему Бальтазар против?»** — получишь пояснение без нового голосования.
-- **«Новый вопрос. Брать ли друга в соведущие?»** — начнётся отдельное дело. Команда задаёт правило для ответа. Для технического разделения переписок открой новый чат.
-- **«Ответь по-английски»** — скилл следует языку собеседника. Основная инструкция написана по-русски.
-
-Достаточно пары предложений. Для сложной ситуации можно взять заготовку.
-
-```text
-Хочу решить, стоит ли …
-Вместо этого могу …
-Мне важно …
-Я точно знаю …
-Пока только предполагаю …
-Срок, бюджет и люди, которых это затронет …
+```sh
+npx skills add nikalyWall/magi-skill --skill magi -a cursor --project --copy
 ```
 
-Ещё примеры — [личные границы и подкаст](docs/examples.md#podcast), [нет большинства](docs/examples.md#split), [цена следующего месяца работы](docs/examples.md#cost).
+**GitHub Copilot**
 
-## Конфиденциальность и ограничения
+```sh
+npx skills add nikalyWall/magi-skill --skill magi -a github-copilot --project --copy
+```
 
-В [папке скилла](skills/magi/) лежат инструкция, метаданные Codex и лицензия. В ней нет исполняемых скриптов, собственной базы данных и отправки статистики. Правила обработки чатов, поиска и хранения истории зависят от выбранного сервиса. Установщик Skills CLI работает отдельно. Для ручной установки достаточно ZIP.
+**OpenCode**
 
-- Убирай имена, пароли, закрытые документы и другие чувствительные данные. Для примеров хватит ролей и приблизительных значений.
-- При высокой цене ошибки MAGI просит модель проверять специальные и меняющиеся факты по надёжным источникам. Если веб-поиска нет, проверь пробелы сам или со специалистом. Ссылки тоже стоит открыть.
-- При непосредственной опасности приоритет у срочной помощи. Совет пропускает голосование. Скилл не заменяет врача, юриста или другого профильного специалиста.
-- MAGI не поручает агенту исполнять советы. Технические разрешения инструментов по-прежнему задаёт среда. Можно работать в режиме чата без доступа к файлам и командам.
+```sh
+npx skills add nikalyWall/magi-skill --skill magi -a opencode --project --copy
+```
 
-## Что лежит в репозитории
+Replace `--project` with `--global` for a personal install across projects. Preview the available skills with `npx skills add nikalyWall/magi-skill --list`. The installer may share a single `.agents/skills/` copy across several tools.
 
-| Файл | Назначение |
-|---|---|
-| [skills/magi/SKILL.md](skills/magi/SKILL.md) | Единый исходный текст протокола в формате [Agent Skills](https://agentskills.io/specification) |
-| [skills/magi/agents/openai.yaml](skills/magi/agents/openai.yaml) | Название, описание и стартовая фраза для Codex |
-| [downloads/magi.zip](downloads/magi.zip) · [magi.txt](downloads/magi.txt) | Пакет с одной папкой `magi` и текст для вставки в чат |
-| [docs/install.md](docs/install.md) | Установка, проверка, обновление и удаление |
-| [docs/examples.md](docs/examples.md) | Примеры с разными исходами и продолжением диалога |
-| [docs/testing.md](docs/testing.md) | Сборка архива и сценарии проверки поведения |
+![Excerpt from a local Skills CLI project installation. Five agents use .agents/skills while Claude Code uses .claude/skills.](docs/images/install.png)
 
-Нашёл странный ответ? В [Issues](https://github.com/nikalyWall/magi-skill/issues) укажи агента, модель, обезличенный пример, ожидаемый и фактический результат. Не публикуй исходную личную переписку.
+### Manual installation
 
-[Лицензия MIT](LICENSE) · [@nikalyWall](https://github.com/nikalyWall)
+Extract [magi.zip](https://raw.githubusercontent.com/nikalyWall/magi-skill/main/downloads/magi.zip) or copy the [magi folder](skills/magi/) from a checkout. Choose **one** destination below. The resulting path must end in `magi/SKILL.md`. On Windows, `~` stands for `%USERPROFILE%`. For a remote agent, the files have to be available in its workspace.
+
+| Official documentation | Project directory | User directory | Invoke |
+|---|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/magi/` | `~/.agents/skills/magi/` | `$magi` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/magi/` | `~/.claude/skills/magi/` | `/magi` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/magi/` | `~/.gemini/config/skills/magi/` | `/magi` or ask by name |
+| [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/magi/` | `~/.cursor/skills/magi/` | Ask to use `magi` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.github/skills/magi/` | `~/.copilot/skills/magi/` | Ask to use `magi` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills/magi/` | `~/.config/opencode/skills/magi/` | Ask to load `magi` |
+
+### Claude.ai and ChatGPT
+
+- **[Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** — upload [magi.zip](https://raw.githubusercontent.com/nikalyWall/magi-skill/main/downloads/magi.zip) under **Plugins → Add → Upload plugin**. Older layouts use **Customize → Skills → + → Create skill → Upload a skill**. Claude may require code execution to be enabled. Use the skill ZIP, not the full repository archive.
+- **[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)** — where available, use **Skills → Add → Upload from your computer**. Follow the file format displayed by the uploader, review the scan and select the skill with `@`. If your account has no upload option, use the [plain prompt](downloads/magi.txt).
+
+### Verify, update or remove
+
+Open a new conversation and try the example above. Look for three named votes, a specific alternative and a reversible next step. If discovery fails, check folder nesting and capitalization, restart the client and confirm the workspace allows skills. In Claude Code try `/reload-skills`.
+
+For a manual update, move the old folder outside the skills directory and copy the new one. To uninstall, leave it outside. For CLI installs use `npx skills list`, `npx skills update magi` or `npx skills remove magi --agent codex`, replacing the agent name as appropriate. Add `-g` for a global install. Check the target paths before confirming changes to a shared folder.
+
+## Privacy and limits
+
+The installed folder contains instructions, a license and optional Codex UI metadata. It has no executable code, analytics or conversation storage of its own. Your host controls access to tools, web search and retention. Keep private data out of prompts and public bug reports.
+
+For high-stakes questions the protocol calls for reliable, linked sources and disclosure of verification gaps. Check those sources yourself and seek qualified advice when needed. Immediate danger takes priority over voting. MAGI provides advice only. Tool permissions remain under the control of the host.
+
+[MIT license](LICENSE) · [Latest release](https://github.com/nikalyWall/magi-skill/releases/latest) · [More examples (Russian)](docs/examples.md) · [Build and testing notes (Russian)](docs/testing.md) · [Report an issue](https://github.com/nikalyWall/magi-skill/issues)

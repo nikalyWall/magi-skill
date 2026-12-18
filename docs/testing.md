@@ -1,4 +1,4 @@
-[← MAGI](../README.md) · [Примеры диалогов](examples.md)
+[← MAGI](../README.ru.md) · [Примеры диалогов](examples.md)
 
 # Как проверить MAGI
 

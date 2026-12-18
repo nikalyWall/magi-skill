@@ -1,4 +1,4 @@
-[← MAGI](../README.md) · [Установка](install.md) · [Проверка поведения](testing.md)
+[← MAGI](../README.ru.md) · [Установка](install.md) · [Проверка поведения](testing.md)
 
 # Как выглядит разговор с MAGI
 

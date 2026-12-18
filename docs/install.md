@@ -1,4 +1,4 @@
-[← MAGI](../README.md) · [English guide](../README.en.md#installation) · [Скачать magi.zip](https://raw.githubusercontent.com/nikalyWall/magi-skill/main/downloads/magi.zip)
+[← MAGI](../README.ru.md) · [English guide](../README.md#installation) · [Скачать magi.zip](https://raw.githubusercontent.com/nikalyWall/magi-skill/main/downloads/magi.zip)
 
 # Установка MAGI
 
